@@ -32,6 +32,11 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# local design/build artifacts (screenshots, audits) — not part of the app
+/artifacts
+/public/_probe
 
 # vercel
 .vercel
