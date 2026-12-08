@@ -1,5 +1,6 @@
 import './globals.css'
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
+import SessionGuard from '../components/ui/SessionGuard'
 
 const displayFont = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -36,6 +37,7 @@ export default function RootLayout({ children }) {
         className={`${displayFont.variable} ${bodyFont.variable}`}
         style={{ margin: 0, padding: 0, background: '#050810', overflowX: 'clip' }}
       >
+        <SessionGuard />
         {children}
       </body>
     </html>

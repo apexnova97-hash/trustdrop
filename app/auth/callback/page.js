@@ -66,12 +66,7 @@ export default function AuthCallbackPage() {
 
   if (status === 'failed') {
     return (
-      <AuthShell
-        eyebrow="One more step"
-        heroEyebrow="Still here to help"
-        heroTitle="Google got you most of the way."
-        heroSub="Your email and password always work, so you are never locked out."
-      >
+      <AuthShell note="Your email and password always work, so a failed Google handshake never locks you out.">
         <div className={s.doneBody}>
           <span className={`${s.doneIcon} ${s.doneIconError}`}>
             <AlertIcon size={24} />
@@ -95,12 +90,7 @@ export default function AuthCallbackPage() {
   }
 
   return (
-    <AuthShell
-      eyebrow="One more step"
-      heroEyebrow="Just a moment"
-      heroTitle="Your reviews are waiting on the other side."
-      heroSub="We are finishing the handshake with Google now."
-    >
+    <AuthShell note="We are finishing the handshake with Google and opening your workspace.">
       <div className={s.doneBody}>
         <span className={s.doneIcon}><span className={s.spinnerDark} /></span>
         <h1 className={s.title}>

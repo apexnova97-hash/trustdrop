@@ -57,12 +57,7 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <AuthShell
-      eyebrow="Password reset"
-      heroEyebrow="Back in a moment"
-      heroTitle="New password, same review wall."
-      heroSub="Set it once and everything waiting for you is still exactly where you left it."
-    >
+    <AuthShell note="Set a new password and everything waiting for you is still exactly where you left it.">
       {saved ? (
         <div className={s.doneBody}>
           <span className={s.doneIcon}><LockIcon size={24} /></span>
@@ -105,7 +100,6 @@ export default function ResetPasswordPage() {
           <div className={s.field}>
             <label className={s.fieldLabel} htmlFor="new-password">New password</label>
             <div className={s.control}>
-              <span className={s.icon}><LockIcon /></span>
               <input
                 id="new-password"
                 type={showPass ? 'text' : 'password'}
@@ -131,7 +125,6 @@ export default function ResetPasswordPage() {
           <div className={s.field}>
             <label className={s.fieldLabel} htmlFor="confirm-password">Confirm password</label>
             <div className={s.control}>
-              <span className={s.icon}><LockIcon /></span>
               <input
                 id="confirm-password"
                 type={showPass ? 'text' : 'password'}

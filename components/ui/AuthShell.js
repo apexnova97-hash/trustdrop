@@ -3,66 +3,25 @@
 import Link from 'next/link'
 import styles from './AuthShell.module.css'
 
-const WELCOME_CARDS = [
-  {
-    quote: 'We swapped manual follow-ups for one TrustDrop link. Reviews tripled in the first month.',
-    name: 'Sarah K.',
-    role: 'Founder, Bloom & Co.',
-    initials: 'SK',
-  },
-  {
-    quote: 'Customers actually finish it. One link, five stars, done before they close the tab.',
-    name: 'Michael T.',
-    role: 'Owner, Northline Studio',
-    initials: 'MT',
-  },
-  {
-    quote: 'Our site now shows a live wall of love that updates itself. Setup took less time than my coffee order.',
-    name: 'Amina H.',
-    role: 'Marketing lead, Lumen Skincare',
-    initials: 'AH',
-    chip: 'Live wall · 214 reviews',
-  },
-]
+/* The right-hand panel note. Deliberately a plain product statement rather than
+   a made-up customer quote: the panel is decoration, and invented reviews on a
+   sign-in page are a good way to lose trust before anyone has signed up. */
+const DEFAULT_NOTE =
+  'The reviews your customers already wrote, side by side on your site. One iframe, no build step.'
 
-export const AUTH_CARDS = WELCOME_CARDS
-
-function Star({ size = 13 }) {
+function BrandMark({ size = 24 }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M12 2.6l2.72 5.9 6.28.62-4.72 4.24 1.32 6.24L12 16.44 6.4 19.6l1.32-6.24L3 9.12l6.28-.62L12 2.6z"
-      />
-    </svg>
-  )
-}
-
-function Stars() {
-  return (
-    <span className={styles.stars}>
-      <Star />
-      <Star />
-      <Star />
-      <Star />
-      <Star />
-    </span>
-  )
-}
-
-function BrandMark({ size = 34 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id="td-auth-logo" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#4A3A96" />
-          <stop offset="1" stopColor="#2B2160" />
+        <linearGradient id="td-auth-mark" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#9B7BFF" />
+          <stop offset="1" stopColor="#5A34D6" />
         </linearGradient>
       </defs>
-      <rect width="40" height="40" rx="11" fill="url(#td-auth-logo)" />
+      <rect width="40" height="40" rx="12" fill="url(#td-auth-mark)" />
       <path
         d="M20 9.9 22.7 16.8 30.1 17.2 24.4 22 26.3 29.1 20 25.2 13.7 29.1 15.6 22 9.9 17.2 17.3 16.8Z"
-        fill="#A8DADC"
+        fill="#F7F3EA"
       />
     </svg>
   )
@@ -156,6 +115,7 @@ export function ArrowIcon({ size = 15, dir = 'right' }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
+      focusable="false"
       style={dir === 'left' ? { transform: 'rotate(180deg)' } : undefined}
     >
       <path d="M4.5 12h14M13 6.5l5.5 5.5L13 17.5" />
@@ -163,114 +123,31 @@ export function ArrowIcon({ size = 15, dir = 'right' }) {
   )
 }
 
-export default function AuthShell({
-  children,
-  eyebrow = 'TrustDrop',
-  heroEyebrow = 'Loved by small teams',
-  heroTitle = 'Every happy customer, one quiet ask away.',
-  heroSub = 'Send one link. Collect real reviews. Put them on your site before lunch.',
-  cards = WELCOME_CARDS,
-  proofTitle = 'Owners see 3x more reviews',
-  proofSub = 'TrustDrop · 2,400+ businesses',
-}) {
+export default function AuthShell({ children, note = DEFAULT_NOTE }) {
   return (
     <main className={styles.page}>
       <div className={styles.shell}>
         <div className={styles.formCol}>
-          <div className={styles.stack}>
-            <div className={styles.brandRow}>
-              <Link href="/" className={styles.brand} aria-label="TrustDrop home">
-                <BrandMark />
-                <span className={styles.brandName}>TrustDrop</span>
-              </Link>
-              <Link href="/" className={styles.backLink}>
-                <ArrowIcon size={14} dir="left" />
-                Back to site
-              </Link>
-            </div>
+          <Link href="/" className={styles.brandTop} aria-label="TrustDrop home">
+            <BrandMark size={24} />
+            TrustDrop
+          </Link>
 
-            {eyebrow ? (
-              <span className={styles.eyebrow}>
-                <span className={styles.eyebrowDot} />
-                {eyebrow}
-              </span>
-            ) : null}
-
-            {children}
-
-            <p className={styles.secure}>
-              <LockIcon size={13} />
-              Secure sign-in · your data stays yours
-            </p>
-
-            <div className={styles.proof}>
-              <span className={styles.avatars} aria-hidden="true">
-                <span>SK</span>
-                <span>MT</span>
-                <span>AH</span>
-              </span>
-              <span className={styles.proofText}>
-                <strong>{proofTitle}</strong>
-                <span>{proofSub}</span>
-              </span>
-            </div>
-          </div>
+          <div className={styles.stack}>{children}</div>
         </div>
 
-        <section className={styles.heroPane} aria-label="What customers say about TrustDrop">
-          <div className={styles.heroTop}>
-            <span className={styles.heroEyebrow}>
-              <i />
-              {heroEyebrow}
-            </span>
-            <h2 className={styles.heroTitle}>{heroTitle}</h2>
-            <p className={styles.heroSub}>{heroSub}</p>
-          </div>
-
-          <div className={styles.wall}>
-            {cards.slice(0, 3).map((c, i) => {
-              const front = i === cards.slice(0, 3).length - 1
-              return (
-                <article
-                  className={`${styles.card}${front ? ' ' + styles.cardFront : ''}`}
-                  data-pos={i}
-                  key={c.name}
-                >
-                  <div className={styles.cardHead}>
-                    <Stars />
-                    <span className={styles.cardMeta}>
-                      {front ? 'Verified review' : c.name}
-                    </span>
-                  </div>
-                  <p className={styles.quote}>&ldquo;{c.quote}&rdquo;</p>
-                  {front ? (
-                    <>
-                      <div className={styles.who}>
-                        <span className={styles.avatar} aria-hidden="true">
-                          {c.initials}
-                        </span>
-                        <span className={styles.whoMeta}>
-                          <span className={styles.whoName}>{c.name}</span>
-                          <span className={styles.whoRole}>{c.role}</span>
-                        </span>
-                      </div>
-                      {c.chip ? (
-                        <span className={styles.chip}>
-                          <Star size={11} />
-                          <b>{c.chip}</b>
-                        </span>
-                      ) : null}
-                    </>
-                  ) : null}
-                </article>
-              )
-            })}
-          </div>
-
-          <div className={styles.heroFoot}>
-            <span>
-              <em>4.9/5</em> average from paying customers
-            </span>
+        <section className={styles.heroPane} aria-hidden="true">
+          <div className={styles.heroInner}>
+            <div className={styles.quoteCard}>
+              <span className={styles.quoteMark}>
+                <BrandMark size={22} />
+              </span>
+              <div className={styles.quoteBody}>
+                <p className={styles.quoteName}>TrustDrop</p>
+                <p className={styles.quoteHandle}>Embedded review wall</p>
+                <p className={styles.quoteText}>{note}</p>
+              </div>
+            </div>
           </div>
         </section>
       </div>
