@@ -9,12 +9,27 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Pages paint their own background; this is the strip that shows through when
+   the browser rubber-bands or the page is shorter than the window. It follows
+   the chosen scheme, and keeps the original dark default until then. */
+:root {
+  --td-shell-bg: #050810;
+}
+
+html[data-scheme='light'] {
+  --td-shell-bg: #f4fafc;
+}
+
+html[data-scheme='dark'] {
+  --td-shell-bg: #0a0a0c;
+}
+
 body {
   margin: 0;
   padding: 0;
   font-size: 16px;
   line-height: 1.6;
-  background: #050810;
+  background: var(--td-shell-bg);
   color: white;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;

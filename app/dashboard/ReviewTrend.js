@@ -117,14 +117,14 @@ export default function ReviewTrend({
         >
           <defs>
             <linearGradient id="dsAreaFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#F4A261" stopOpacity="0.26" />
-              <stop offset="70%" stopColor="#F4A261" stopOpacity="0.05" />
-              <stop offset="100%" stopColor="#F4A261" stopOpacity="0" />
+              <stop offset="0%" style={{ stopColor: 'var(--chart-fill)' }} stopOpacity="0.26" />
+              <stop offset="70%" style={{ stopColor: 'var(--chart-fill)' }} stopOpacity="0.05" />
+              <stop offset="100%" style={{ stopColor: 'var(--chart-fill)' }} stopOpacity="0" />
             </linearGradient>
             <linearGradient id="dsLineStroke" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#D4762F" />
-              <stop offset="55%" stopColor="#C4631F" />
-              <stop offset="100%" stopColor="#B05518" />
+              <stop offset="0%" style={{ stopColor: 'var(--chart-1)' }} />
+              <stop offset="55%" style={{ stopColor: 'var(--chart-2)' }} />
+              <stop offset="100%" style={{ stopColor: 'var(--chart-3)' }} />
             </linearGradient>
           </defs>
           {[0.25, 0.5, 0.75, 1].map((f) => (
@@ -134,7 +134,7 @@ export default function ReviewTrend({
               x2={W}
               y1={H * f}
               y2={H * f}
-              stroke="#DFE8EE"
+              style={{ stroke: 'var(--grid-dash)' }}
               strokeWidth="1"
               strokeDasharray="3 6"
               vectorEffect="non-scaling-stroke"

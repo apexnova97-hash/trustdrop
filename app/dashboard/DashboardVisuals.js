@@ -3,7 +3,7 @@
 /* ------------------------------------------------------------------ */
 /* Sparkline - tiny trend line for KPI tiles                           */
 /* ------------------------------------------------------------------ */
-export function Sparkline({ values = [], color = '#D4762F', width = 54, height = 22 }) {
+export function Sparkline({ values = [], color = 'var(--chart-1)', width = 54, height = 22 }) {
   if (!values.length) return <svg className="ds-spark" width={width} height={height} aria-hidden="true" />
 
   const max = Math.max(...values, 1)
@@ -31,18 +31,20 @@ export function Sparkline({ values = [], color = '#D4762F', width = 54, height =
 
   const area =
     d + ' L' + width + ',' + height + ' L0,' + height + ' Z'
-  const id = 'spk' + color.replace('#', '') + values.join('').slice(0, 8)
+  // The id ends up inside url(#...), so it must stay a plain identifier even
+  // when the colour is a CSS variable such as var(--chart-fill).
+  const id = 'spk' + (color.replace(/[^a-z0-9]/gi, '') || 'c') + values.join('').replace(/[^a-z0-9]/gi, '').slice(0, 8)
 
   return (
     <svg className="ds-spark" width={width} height={height} viewBox={'0 0 ' + width + ' ' + height} aria-hidden="true">
       <defs>
         <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={color} stopOpacity="0.16" />
-          <stop offset="100%" stopColor={color} stopOpacity="0" />
+          <stop offset="0%" style={{ stopColor: color }} stopOpacity="0.16" />
+          <stop offset="100%" style={{ stopColor: color }} stopOpacity="0" />
         </linearGradient>
       </defs>
       <path d={area} fill={'url(#' + id + ')'} />
-      <path d={d} fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={d} fill="none" style={{ stroke: color }} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }
@@ -86,7 +88,7 @@ export function Gauge({ value = 0, segments = [] }) {
         <path
           d={arc(0, 180)}
           fill="none"
-          stroke="#ECF2F5"
+          style={{ stroke: 'var(--track)' }}
           strokeWidth={stroke}
           strokeLinecap="round"
         />
@@ -132,7 +134,7 @@ export function RatingDonut({ buckets = [], total = 0, average = '0.0' }) {
   return (
     <div className="ds-donut-wrap">
       <svg className="ds-donut-svg" width={size} height={size} viewBox={'0 0 ' + size + ' ' + size} aria-hidden="true">
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#ECF2F5" strokeWidth={stroke} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" style={{ stroke: 'var(--track)' }} strokeWidth={stroke} />
         {arcs.map((a, i) =>
           a.count ? (
             <circle
@@ -195,7 +197,7 @@ export function ActivityHeatmap({ cells = [], lead = 0 }) {
       <div className="ds-heat-foot">
         <span className="ds-heat-legend">
           Quiet
-          <i style={{ background: '#ECF2F5' }} />
+          <i style={{ background: 'var(--track)' }} />
           <i className="ds-heat-cell l1" style={{ width: 8, height: 8 }} />
           <i className="ds-heat-cell l2" style={{ width: 8, height: 8 }} />
           <i className="ds-heat-cell l3" style={{ width: 8, height: 8 }} />

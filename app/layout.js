@@ -1,6 +1,8 @@
 import './globals.css'
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
 import SessionGuard from '../components/ui/SessionGuard'
+import ThemeProvider from '../components/ui/ThemeProvider'
+import { THEME_BOOT_SCRIPT } from '../lib/theme'
 
 const displayFont = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -32,13 +34,13 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body
-        className={`${displayFont.variable} ${bodyFont.variable}`}
-        style={{ margin: 0, padding: 0, background: '#050810', overflowX: 'clip' }}
-      >
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${displayFont.variable} ${bodyFont.variable}`}>
+        {/* Paints the saved palette before anything else renders, so nobody
+            sees a white flash on the way to a dark theme. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
         <SessionGuard />
-        {children}
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   )

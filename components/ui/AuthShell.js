@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import ThemeToggle from './ThemeToggle'
 import styles from './AuthShell.module.css'
 
 /* The right-hand panel note. Deliberately a plain product statement rather than
@@ -128,10 +129,13 @@ export default function AuthShell({ children, note = DEFAULT_NOTE }) {
     <main className={styles.page}>
       <div className={styles.shell}>
         <div className={styles.formCol}>
-          <Link href="/" className={styles.brandTop} aria-label="TrustDrop home">
-            <BrandMark size={24} />
-            TrustDrop
-          </Link>
+          <div className={styles.topBar}>
+            <Link href="/" className={styles.brandTop} aria-label="TrustDrop home">
+              <BrandMark size={24} />
+              TrustDrop
+            </Link>
+            <ThemeToggle fallbackScheme="dark" />
+          </div>
 
           <div className={styles.stack}>{children}</div>
         </div>

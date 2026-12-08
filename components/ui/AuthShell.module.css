@@ -15,6 +15,21 @@
   --line: rgba(255, 255, 255, 0.13);
   --line-strong: rgba(255, 255, 255, 0.24);
 
+  /* Scrollbar + native controls */
+  color-scheme: dark;
+
+  /* Consumed by ThemeToggle */
+  --tt-line: var(--line);
+  --tt-bg: rgba(255, 255, 255, 0.04);
+  --tt-bg-hover: rgba(255, 255, 255, 0.1);
+  --tt-line-hover: var(--line-strong);
+  --tt-ink: rgba(255, 255, 255, 0.82);
+  --tt-ring: var(--violet);
+
+  /* Spinner on the cream button */
+  --spin-track: rgba(20, 18, 23, 0.22);
+  --spin-ink: var(--cream-ink);
+
   position: relative;
   min-height: 100vh;
   min-height: 100dvh;
@@ -24,6 +39,157 @@
   overflow: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ---------- Light counterpart ----------
+   The reference screen is dark; this is the same layout in daylight. The
+   artwork panel stays violet because it is the brand, and the primary button
+   inverts to ink so it still carries the most weight on the page. */
+
+html[data-scheme='light'] .page {
+  --bg: #f7f5f1;
+  --ink: #17141b;
+  --ink-soft: #5d5866;
+  --muted: #6f6a78;
+  --violet: #6a44d8;
+  --violet-soft: rgba(106, 68, 216, 0.12);
+  --cream: #17141b;
+  --cream-ink: #fbf8f1;
+  --line: rgba(23, 20, 27, 0.14);
+  --line-strong: rgba(23, 20, 27, 0.28);
+
+  color-scheme: light;
+
+  --tt-line: rgba(23, 20, 27, 0.14);
+  --tt-bg: rgba(255, 255, 255, 0.7);
+  --tt-bg-hover: #ffffff;
+  --tt-line-hover: rgba(23, 20, 27, 0.3);
+  --tt-ink: #4a4552;
+  --tt-ring: #6a44d8;
+
+  --spin-track: rgba(255, 255, 255, 0.3);
+  --spin-ink: #fbf8f1;
+}
+
+html[data-scheme='light'] .page::before {
+  background: radial-gradient(closest-side, rgba(123, 74, 226, 0.13), rgba(123, 74, 226, 0) 72%);
+}
+
+html[data-scheme='light'] .brandTop {
+  border-color: rgba(23, 20, 27, 0.12);
+  background: rgba(255, 255, 255, 0.6);
+  color: #4a4552;
+}
+
+html[data-scheme='light'] .brandTop:hover {
+  border-color: rgba(23, 20, 27, 0.26);
+  color: #17141b;
+}
+
+html[data-scheme='light'] .control {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+html[data-scheme='light'] .control:hover {
+  border-color: rgba(23, 20, 27, 0.24);
+}
+
+html[data-scheme='light'] .control:focus-within {
+  border-color: rgba(106, 68, 216, 0.6);
+  background: rgba(106, 68, 216, 0.05);
+  box-shadow: 0 0 0 4px rgba(106, 68, 216, 0.12);
+}
+
+html[data-scheme='light'] .input::placeholder {
+  color: rgba(23, 20, 27, 0.44);
+}
+
+html[data-scheme='light'] .input:-webkit-autofill,
+html[data-scheme='light'] .input:-webkit-autofill:hover,
+html[data-scheme='light'] .input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--ink);
+  box-shadow: 0 0 0 40px #fbf9f4 inset;
+}
+
+html[data-scheme='light'] .eye {
+  color: rgba(23, 20, 27, 0.42);
+}
+
+html[data-scheme='light'] .eye:hover {
+  background: rgba(23, 20, 27, 0.06);
+  color: rgba(23, 20, 27, 0.88);
+}
+
+html[data-scheme='light'] .box {
+  border-color: rgba(23, 20, 27, 0.32);
+  background: rgba(255, 255, 255, 0.8);
+}
+
+html[data-scheme='light'] .remember {
+  color: rgba(23, 20, 27, 0.78);
+}
+
+html[data-scheme='light'] .orRow {
+  color: rgba(23, 20, 27, 0.52);
+}
+
+html[data-scheme='light'] .orRow::before,
+html[data-scheme='light'] .orRow::after {
+  background: rgba(23, 20, 27, 0.12);
+}
+
+html[data-scheme='light'] .googleBtn:hover:not(:disabled) {
+  background: rgba(23, 20, 27, 0.04);
+}
+
+html[data-scheme='light'] .googleHint {
+  color: rgba(23, 20, 27, 0.52);
+}
+
+html[data-scheme='light'] .switch {
+  color: rgba(23, 20, 27, 0.58);
+}
+
+html[data-scheme='light'] .btn:hover:not(:disabled) {
+  background: #2b2533;
+  box-shadow: 0 14px 30px -22px rgba(23, 20, 27, 0.7);
+}
+
+html[data-scheme='light'] .error {
+  background: rgba(196, 51, 51, 0.07);
+  border-color: rgba(196, 51, 51, 0.24);
+  color: #a11d1d;
+}
+
+html[data-scheme='light'] .notice {
+  background: rgba(13, 138, 116, 0.08);
+  border-color: rgba(13, 138, 116, 0.24);
+  color: #0c6a59;
+}
+
+html[data-scheme='light'] .doneIcon {
+  color: #2a2533;
+  background: rgba(23, 20, 27, 0.04);
+  border-color: rgba(23, 20, 27, 0.1);
+}
+
+html[data-scheme='light'] .doneIconError {
+  color: #a11d1d;
+  background: rgba(196, 51, 51, 0.08);
+  border-color: rgba(196, 51, 51, 0.24);
+}
+
+html[data-scheme='light'] .mailPill {
+  background: #ffffff;
+  border-color: rgba(23, 20, 27, 0.12);
+  color: #17141b;
+}
+
+html[data-scheme='light'] .heroInner {
+  border-color: rgba(23, 20, 27, 0.08);
+  box-shadow: 0 40px 90px -60px rgba(74, 46, 140, 0.65);
 }
 
 /* A breath of violet in the dead corner, barely visible. */
@@ -59,11 +225,18 @@
   padding: 22px clamp(24px, 4vw, 56px) 40px clamp(24px, 5vw, 88px);
 }
 
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+}
+
 .brandTop {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  align-self: flex-start;
   height: 30px;
   padding: 0 12px 0 3px;
   border-radius: 9px;
@@ -389,8 +562,8 @@
   width: 15px;
   height: 15px;
   border-radius: 50%;
-  border: 2px solid rgba(20, 18, 23, 0.22);
-  border-top-color: var(--cream-ink);
+  border: 2px solid var(--spin-track);
+  border-top-color: var(--spin-ink);
   animation: spin 0.7s linear infinite;
 }
 

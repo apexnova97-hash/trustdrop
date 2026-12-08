@@ -5,6 +5,7 @@ import { supabase } from '../../lib/supabase'
 import ReviewTrend from './ReviewTrend'
 import { Sparkline, Gauge, RatingDonut, ActivityHeatmap } from './DashboardVisuals'
 import { previewBusiness, previewProducts, previewTestimonials } from './previewData'
+import ThemePicker from '../../components/ui/ThemePicker'
 import './dashboard.css'
 
 function usePrefersReducedMotion() {
@@ -653,7 +654,7 @@ export default function Dashboard() {
   const heat = buildHeatmap(testimonials)
 
   const ratingBuckets = [5, 4, 3, 2, 1].map((star, i) => {
-    const colors = ['#C4631F', '#2C6B70', '#5E9AA0', '#A8DADC', '#D9E7ED']
+    const colors = ['var(--chart-2)', 'var(--chart-1)', 'var(--chart-teal)', 'var(--brand)', 'var(--track)']
     return {
       star,
       color: colors[i],
@@ -682,7 +683,7 @@ export default function Dashboard() {
         <div className="ds-center">
           <div style={{ textAlign: 'center' }}>
             <div className="ds-spinner" />
-            <p style={{ color: '#4F6A85', fontSize: 12.5 }}>Loading your workspace...</p>
+            <p style={{ color: 'var(--muted)', fontSize: 12.5 }}>Loading your workspace...</p>
           </div>
         </div>
       </div>
@@ -694,7 +695,7 @@ export default function Dashboard() {
       <div className="ds">
         <div className="ds-center">
           <div className="ds-state">
-            <span className="ds-state-icon" style={{ background: '#FDF1EF', color: '#B42318' }}>
+            <span className="ds-state-icon" style={{ background: 'var(--danger-soft)', color: 'var(--danger)' }}>
               <IconInfo />
             </span>
             <h2 className="ds-state-title">Can&apos;t reach your workspace</h2>
@@ -738,7 +739,7 @@ export default function Dashboard() {
       <div className="ds">
         <div className="ds-center">
           <div className="ds-state">
-            <span className="ds-state-icon" style={{ background: '#FDF0E4', color: '#9C5C21' }}><IconClock /></span>
+            <span className="ds-state-icon" style={{ background: 'var(--warn-soft)', color: 'var(--warn)' }}><IconClock /></span>
             <h2 className="ds-state-title">Your free trial has ended</h2>
             <p className="ds-state-sub">
               Your 14-day TrustDrop trial is over. Upgrade to keep your dashboard, widget and collection page live.
@@ -922,6 +923,7 @@ export default function Dashboard() {
                 </div>
               </div>
               <div className="ds-head-actions">
+                <ThemePicker />
                 <a className="ds-btn ds-btn-ghost" href={reviewUrl} target="_blank" rel="noreferrer">
                   Open review page <IconArrowOut />
                 </a>
@@ -976,7 +978,7 @@ export default function Dashboard() {
                     </span>
                     <Sparkline
                       values={k.spark}
-                      color={k.tint === 'good' ? '#16736A' : k.tint === 'warn' ? '#9C5C21' : '#E8894A'}
+                      color={k.tint === 'good' ? 'var(--good)' : k.tint === 'warn' ? 'var(--warn)' : 'var(--chart-fill)'}
                     />
                   </div>
                 </div>
@@ -1123,17 +1125,17 @@ export default function Dashboard() {
                     <Gauge
                       value={approvedShare}
                       segments={[
-                        { value: liveCount, color: '#C4631F' },
-                        { value: pendingCount, color: '#A8DADC' },
+                        { value: liveCount, color: 'var(--chart-2)' },
+                        { value: pendingCount, color: 'var(--brand)' },
                       ]}
                     />
                     <div className="ds-gauge-legend">
                       <div>
-                        <span><i style={{ background: '#F4A261' }} /> Live</span>
+                        <span><i style={{ background: 'var(--accent)' }} /> Live</span>
                         <b>{liveCount}</b>
                       </div>
                       <div>
-                        <span><i style={{ background: '#D5ECEE' }} /> Pending</span>
+                        <span><i style={{ background: 'var(--heat-1)' }} /> Pending</span>
                         <b>{pendingCount}</b>
                       </div>
                     </div>
