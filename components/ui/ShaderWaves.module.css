@@ -1,0 +1,38 @@
+/* Static stand-in behind the wave canvas, and the layer itself.
+
+   The gradient is what shows before the shader's first frame, when WebGL is
+   blocked, and while the canvas is paused. It is deliberately a soft version
+   of the animated wave, so the swap is invisible. */
+
+.wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.fallback {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 18% -10%, #ffffff 0%, rgba(255, 255, 255, 0) 58%),
+    radial-gradient(100% 80% at 82% 4%, #d9eef5 0%, rgba(217, 238, 245, 0) 62%),
+    linear-gradient(168deg, #f7fcfd 0%, #ddeef4 42%, #b4deeb 74%, #eff9fc 100%);
+}
+
+.wrap[data-tone='dark'] .fallback {
+  background:
+    radial-gradient(120% 90% at 18% -10%, rgba(74, 116, 186, 0.5) 0%, rgba(74, 116, 186, 0) 60%),
+    radial-gradient(100% 80% at 82% 4%, rgba(28, 52, 96, 0.9) 0%, rgba(28, 52, 96, 0) 62%),
+    linear-gradient(168deg, #05070f 0%, #14213f 42%, #2f5d9e 74%, #070c18 100%);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}

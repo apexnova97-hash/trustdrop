@@ -2,6 +2,8 @@
 import { useState, useEffect, useRef, useSyncExternalStore } from 'react'
 import { supabase } from '../lib/supabase'
 import ThemeToggle from '../components/ui/ThemeToggle'
+import ShaderWaves from '../components/ui/ShaderWaves'
+import { useTheme } from '../components/ui/ThemeProvider'
 
 /* ------------------------------------------------------------------ */
 /*  Data                                                              */
@@ -1810,6 +1812,10 @@ export default function LandingPage() {
   const [loggedIn, setLoggedIn] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const { scheme } = useTheme()
+  /* The wave follows the page's own default (daylight) until the visitor
+     picks a palette; the toggle passes its fallback the same way. */
+  const wavesTone = scheme === 'dark' ? 'dark' : 'light'
 
   useInViewReveal()
 
@@ -2062,26 +2068,33 @@ export default function LandingPage() {
           overflow: clip;
           border-radius: 34px;
           padding: 58px 24px 0;
-          background:
-            radial-gradient(85% 62% at 50% -12%, #FFFFFF 0%, rgba(255,255,255,0) 64%),
-            radial-gradient(60% 52% at 10% 4%, #DDF1F3 0%, rgba(221,241,243,0) 66%),
-            radial-gradient(58% 50% at 94% 8%, #EEE8FA 0%, rgba(238,232,250,0) 62%),
-            radial-gradient(70% 60% at 50% 106%, #E6F3F6 0%, rgba(230,243,246,0) 70%),
-            linear-gradient(180deg, #FCFFFF 0%, #F3FAFB 48%, #E9F4F7 100%);
+          background: #F1F9FB;
           border: 1px solid var(--line-2);
           box-shadow: 0 40px 90px -60px rgba(33,26,70,.42), inset 0 1px 0 rgba(255,255,255,.9);
           isolation: isolate;
         }
-        .hero-dome {
+        /* The live wave sits under everything, wearing a soft veil so the
+           headline keeps its contrast. It only needs to cover the top of the
+           panel — the demo card and the veil hide the rest — so the canvas
+           stops short of the full height and fades out. */
+        .hero-panel .hero-waves {
           position: absolute;
-          left: 50%;
-          top: -52%;
-          width: 158%;
-          aspect-ratio: 1 / .64;
-          transform: translateX(-50%);
-          background: radial-gradient(closest-side, rgba(255,255,255,.98), rgba(255,255,255,.55) 58%, rgba(255,255,255,0) 78%);
-          pointer-events: none;
+          left: 0;
+          right: 0;
+          top: 0;
+          bottom: auto;
+          height: min(1180px, 100%);
+          -webkit-mask-image: linear-gradient(180deg, #000 76%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 76%, transparent 100%);
+        }
+        .hero-waves-veil {
+          position: absolute;
+          inset: 0;
           z-index: 0;
+          pointer-events: none;
+          background:
+            radial-gradient(72% 50% at 50% 2%, rgba(255,255,255,.9) 0%, rgba(255,255,255,.46) 46%, rgba(255,255,255,0) 78%),
+            linear-gradient(180deg, rgba(252,255,255,.4) 0%, rgba(252,255,255,.05) 30%, rgba(233,244,247,.14) 64%, #F1F9FB 100%);
         }
         .hero-grid {
           position: absolute;
@@ -2096,19 +2109,6 @@ export default function LandingPage() {
           z-index: 0;
           opacity: .7;
         }
-        .blob {
-          position: absolute;
-          border-radius: 50%;
-          filter: blur(78px);
-          opacity: .78;
-          pointer-events: none;
-          z-index: 0;
-          will-change: transform;
-        }
-        .blob-a { width: 460px; height: 460px; background: #BFE3E7; top: -170px; left: -90px; animation: driftA 30s ease-in-out infinite; }
-        .blob-b { width: 420px; height: 420px; background: #E2D8F7; top: -110px; right: -110px; animation: driftB 34s ease-in-out infinite; }
-        .blob-c { width: 480px; height: 480px; background: #CFEAE0; bottom: -240px; right: 4%; animation: driftC 38s ease-in-out infinite; }
-        .blob-d { width: 360px; height: 360px; background: #D5EDF6; bottom: -200px; left: 2%; animation: driftA 42s ease-in-out infinite reverse; }
         .hero-inner { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; text-align: center; }
         .hero-badge {
           display: inline-flex;
@@ -3441,8 +3441,8 @@ export default function LandingPage() {
         }
         @media (max-width: 440px) {
           .nav-inner { height: 66px; gap: 10px; }
-          .nav-actions { gap: 9px; }
-          .nav-actions .btn-sm { padding: 9px 12px; font-size: 12.5px; }
+          .nav-actions { gap: 6px; }
+          .nav-actions .btn-sm { padding: 9px 10px; font-size: 12.5px; }
           .brand-name { font-size: 19px; }
           .hero-actions { flex-direction: column; }
           .hero-actions .btn { width: 100%; }
@@ -3485,11 +3485,6 @@ export default function LandingPage() {
            --------------------------------------------------------------- */
 
         .nav-actions {
-          --tt-line: var(--line);
-          --tt-bg: #fff;
-          --tt-bg-hover: var(--surface-2);
-          --tt-line-hover: #B7D6DC;
-          --tt-ink: var(--ink-soft);
           --tt-ring: var(--blue);
         }
 
@@ -3541,11 +3536,6 @@ export default function LandingPage() {
           box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
         }
         html[data-scheme='dark'] .nav-actions {
-          --tt-line: rgba(255, 255, 255, 0.14);
-          --tt-bg: rgba(255, 255, 255, 0.05);
-          --tt-bg-hover: rgba(255, 255, 255, 0.11);
-          --tt-line-hover: rgba(255, 255, 255, 0.3);
-          --tt-ink: rgba(255, 255, 255, 0.84);
           --tt-ring: #b7a4ff;
         }
         html[data-scheme='dark'] .nav-burger { background: #12141c; }
@@ -3565,21 +3555,15 @@ export default function LandingPage() {
 
         /* Hero */
         html[data-scheme='dark'] .hero-panel {
-          background:
-            radial-gradient(85% 62% at 50% -12%, rgba(139, 114, 255, 0.16) 0%, rgba(139, 114, 255, 0) 64%),
-            radial-gradient(60% 52% at 10% 4%, rgba(56, 189, 248, 0.1) 0%, rgba(56, 189, 248, 0) 66%),
-            radial-gradient(58% 50% at 94% 8%, rgba(167, 139, 250, 0.16) 0%, rgba(167, 139, 250, 0) 62%),
-            linear-gradient(180deg, #10131c 0%, #0c0f17 55%, #0a0d14 100%);
+          background: #080d1a;
           border-color: rgba(255, 255, 255, 0.1);
           box-shadow: 0 40px 90px -60px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.06);
         }
-        html[data-scheme='dark'] .hero-dome {
-          background: radial-gradient(closest-side, rgba(139, 114, 255, 0.22), rgba(139, 114, 255, 0.08) 58%, rgba(139, 114, 255, 0) 78%);
+        html[data-scheme='dark'] .hero-waves-veil {
+          background:
+            radial-gradient(74% 54% at 50% 4%, rgba(8, 12, 24, .9) 0%, rgba(8, 12, 24, .5) 46%, rgba(8, 12, 24, 0) 78%),
+            linear-gradient(180deg, rgba(8, 12, 24, .35) 0%, rgba(8, 12, 24, .2) 40%, rgba(8, 13, 26, .5) 72%, #080d1a 100%);
         }
-        html[data-scheme='dark'] .blob-a { background: #1b2450; }
-        html[data-scheme='dark'] .blob-b { background: #2c1c52; }
-        html[data-scheme='dark'] .blob-c { background: #10342f; }
-        html[data-scheme='dark'] .blob-d { background: #132a4a; }
         html[data-scheme='dark'] .hero-badge { background: rgba(18, 20, 28, 0.86); }
         html[data-scheme='dark'] .hero-badge .badge-pill { color: #14121b; }
         html[data-scheme='dark'] .hero-h1 .mark { color: #b9a6ff; }
@@ -3728,12 +3712,9 @@ export default function LandingPage() {
       {/* HERO */}
       <section className="hero-section" id="top">
         <div className="hero-panel">
-          <span className="hero-dome" aria-hidden="true" />
+          <ShaderWaves tone={wavesTone} className="hero-waves" />
+          <span className="hero-waves-veil" aria-hidden="true" />
           <span className="hero-grid" aria-hidden="true" />
-          <span className="blob blob-a" aria-hidden="true" />
-          <span className="blob blob-b" aria-hidden="true" />
-          <span className="blob blob-c" aria-hidden="true" />
-          <span className="blob blob-d" aria-hidden="true" />
 
           <div className="hero-inner">
             <span className="hero-badge">

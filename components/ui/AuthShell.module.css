@@ -18,12 +18,7 @@
   /* Scrollbar + native controls */
   color-scheme: dark;
 
-  /* Consumed by ThemeToggle */
-  --tt-line: var(--line);
-  --tt-bg: rgba(255, 255, 255, 0.04);
-  --tt-bg-hover: rgba(255, 255, 255, 0.1);
-  --tt-line-hover: var(--line-strong);
-  --tt-ink: rgba(255, 255, 255, 0.82);
+  /* Consumed by ThemeToggle for its focus ring */
   --tt-ring: var(--violet);
 
   /* Spinner on the cream button */
@@ -61,11 +56,6 @@ html[data-scheme='light'] .page {
 
   color-scheme: light;
 
-  --tt-line: rgba(23, 20, 27, 0.14);
-  --tt-bg: rgba(255, 255, 255, 0.7);
-  --tt-bg-hover: #ffffff;
-  --tt-line-hover: rgba(23, 20, 27, 0.3);
-  --tt-ink: #4a4552;
   --tt-ring: #6a44d8;
 
   --spin-track: rgba(255, 255, 255, 0.3);
