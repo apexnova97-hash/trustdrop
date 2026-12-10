@@ -16,6 +16,10 @@ function widgetResponse(data, status = 200) {
 
 export async function GET(request, { params }) {
   const { slug } = await params
+  /* ?layout=grid swaps the carousel for a plain grid. Anything else keeps the
+     coverflow, so existing embeds are untouched. */
+  const layout =
+    new URL(request.url).searchParams.get('layout') === 'grid' ? 'grid' : 'coverflow'
 
   const { data: business, error: businessError } = await supabase
     .from('businesses')
@@ -24,11 +28,11 @@ export async function GET(request, { params }) {
     .maybeSingle()
 
   if (businessError) {
-    return widgetResponse({ state: 'error', businessName: '', reviews: [] }, 500)
+    return widgetResponse({ state: 'error', businessName: '', reviews: [], layout }, 500)
   }
 
   if (!business) {
-    return widgetResponse({ state: 'notFound', businessName: '', reviews: [] }, 404)
+    return widgetResponse({ state: 'notFound', businessName: '', reviews: [], layout }, 404)
   }
 
   const { data: testimonials, error: reviewsError } = await supabase
@@ -39,7 +43,7 @@ export async function GET(request, { params }) {
     .order('created_at', { ascending: false })
 
   if (reviewsError) {
-    return widgetResponse({ state: 'error', businessName: business.business_name, reviews: [] }, 500)
+    return widgetResponse({ state: 'error', businessName: business.business_name, reviews: [], layout }, 500)
   }
 
   const reviews = (testimonials || []).map((review) => ({
@@ -53,5 +57,6 @@ export async function GET(request, { params }) {
     state: 'ready',
     businessName: business.business_name,
     reviews,
+    layout,
   })
 }

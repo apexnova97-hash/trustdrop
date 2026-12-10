@@ -14,10 +14,11 @@ export default function CollectPage({ params }) {
   const [loading, setLoading] = useState(false)
   const [businessName, setBusinessName] = useState('')
   const [product, setProduct] = useState(null)
+  const [productSlug, setProductSlug] = useState('')
   const [error, setError] = useState('')
 
   useEffect(() => {
-    const productSlug = new URLSearchParams(window.location.search).get('product')
+    const requested = new URLSearchParams(window.location.search).get('product') || ''
     let cancelled = false
     ;(async () => {
       const { data: biz } = await supabase
@@ -27,12 +28,13 @@ export default function CollectPage({ params }) {
         .single()
       if (cancelled || !biz) return
       setBusinessName(biz.business_name || '')
-      if (!productSlug) return
+      if (!requested) return
+      setProductSlug(requested)
       const { data: prod } = await supabase
         .from('products')
         .select('id, name')
         .eq('business_id', biz.id)
-        .eq('slug', productSlug)
+        .eq('slug', requested)
         .maybeSingle()
       if (!cancelled && prod) setProduct(prod)
     })()
@@ -42,50 +44,40 @@ export default function CollectPage({ params }) {
   async function handleSubmit() {
     setError('')
     setLoading(true)
+    const controller = new AbortController()
+    // A stalled connection used to leave the button stuck on "Sending…".
+    const timer = setTimeout(() => controller.abort(), 15000)
     try {
-      // A stalled connection used to leave the button stuck on "Sending…".
-      const withTimeout = (p) =>
-        Promise.race([
-          p,
-          new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 15000)),
-        ])
-
-      const { data: business } = await withTimeout(
-        supabase.from('businesses').select('id').eq('slug', slug).single()
-      )
-      if (!business) {
-        setError('Business not found')
+      /* Submissions go through our own endpoint so they can be rate limited and
+         forced to "pending". The page never writes to Postgres directly. */
+      const res = await fetch('/api/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({
+          slug,
+          name: name.trim(),
+          email: email.trim(),
+          rating,
+          text: review.trim(),
+          productSlug,
+          website: '', // honeypot, always empty for humans
+        }),
+      })
+      const payload = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        setError(payload.error || 'Something went wrong — please try again.')
         return
       }
-
-      const base = {
-        business_id: business.id,
-        reviewer_name: name.trim(),
-        reviewer_email: email.trim(),
-        star_rating: rating,
-        review_text: review.trim(),
-      }
-
-      let error = null
-      if (product?.id) {
-        const first = await withTimeout(
-          supabase.from('testimonials').insert({ ...base, product_id: product.id })
-        )
-        error = first.error
-        if (error && /product_id/i.test(error.message || '')) {
-          const retry = await withTimeout(supabase.from('testimonials').insert(base))
-          error = retry.error
-        }
-      } else {
-        const res = await withTimeout(supabase.from('testimonials').insert(base))
-        error = res.error
-      }
-
-      if (error) setError('Something went wrong — please try again.')
-      else setSubmitted(true)
-    } catch {
-      setError('That took too long. Check your connection and try again.')
+      setSubmitted(true)
+    } catch (err) {
+      setError(
+        err?.name === 'AbortError'
+          ? 'That took too long. Check your connection and try again.'
+          : 'Could not reach the server. Check your connection and try again.'
+      )
     } finally {
+      clearTimeout(timer)
       setLoading(false)
     }
   }

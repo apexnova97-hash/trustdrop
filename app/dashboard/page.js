@@ -375,6 +375,10 @@ export default function Dashboard() {
   const [loadError, setLoadError] = useState('')
   const [previewMode, setPreviewMode] = useState(false)
   const [visibleReviews, setVisibleReviews] = useState(6)
+  const [widgetLayout, setWidgetLayout] = useState('coverflow')
+  const [editingName, setEditingName] = useState(false)
+  const [nameDraft, setNameDraft] = useState('')
+  const [savingName, setSavingName] = useState(false)
   const reduced = usePrefersReducedMotion()
 
   useEffect(() => {
@@ -584,6 +588,40 @@ export default function Dashboard() {
     window.location.href = '/'
   }
 
+  /* Google signups inherit a name derived from the account, which is often the
+     owner's personal name. Let them rename the workspace without touching the
+     slug, so existing links and embeds keep working. */
+  async function saveBusinessName() {
+    const next = nameDraft.trim()
+    if (!business || !next || next === business.business_name) {
+      setEditingName(false)
+      return
+    }
+    if (previewMode) {
+      setBusiness((prev) => ({ ...prev, business_name: next }))
+      setEditingName(false)
+      setToast('Preview only - not saved to Supabase')
+      return
+    }
+    setSavingName(true)
+    try {
+      const { error } = await withTimeout(
+        supabase.from('businesses').update({ business_name: next }).eq('id', business.id)
+      )
+      if (error) {
+        setToast('Could not rename: ' + error.message)
+        return
+      }
+      setBusiness((prev) => ({ ...prev, business_name: next }))
+      setEditingName(false)
+      setToast('Workspace renamed')
+    } catch {
+      setToast('Connection failed - check your Supabase settings')
+    } finally {
+      setSavingName(false)
+    }
+  }
+
   function copyText(text, message) {
     const fallback = () => {
       try {
@@ -670,7 +708,8 @@ export default function Dashboard() {
 
   const siteUrl = 'https://trustdrop-lac.vercel.app'
   const reviewUrl = business ? siteUrl + '/collect/' + business.slug : siteUrl
-  const widgetUrl = business ? siteUrl + '/widget/' + business.slug : siteUrl
+  const widgetBase = business ? siteUrl + '/widget/' + business.slug : siteUrl
+  const widgetUrl = widgetLayout === 'grid' ? widgetBase + '?layout=grid' : widgetBase
   const widgetEmbedCode = business
     ? `<iframe\n  src="${widgetUrl}"\n  title="Customer reviews"\n  width="100%"\n  height="620"\n  loading="lazy"\n  style="border:0;border-radius:16px;width:100%;max-width:100%;"\n></iframe>`
     : ''
@@ -1244,6 +1283,24 @@ export default function Dashboard() {
                 <section className="ds-card ds-tool ds-rise" style={{ animationDelay: '.25s' }}>
                   <p className="ds-tool-head"><IconCode /> Website widget</p>
                   <p className="ds-tool-sub">Show your approved reviews right on your own site.</p>
+                  <div className="ds-tool-actions" role="group" aria-label="Widget layout">
+                    <button
+                      type="button"
+                      className={'ds-btn ds-btn-sm ' + (widgetLayout === 'coverflow' ? 'ds-btn-primary' : 'ds-btn-ghost')}
+                      onClick={() => setWidgetLayout('coverflow')}
+                      aria-pressed={widgetLayout === 'coverflow'}
+                    >
+                      Coverflow
+                    </button>
+                    <button
+                      type="button"
+                      className={'ds-btn ds-btn-sm ' + (widgetLayout === 'grid' ? 'ds-btn-primary' : 'ds-btn-ghost')}
+                      onClick={() => setWidgetLayout('grid')}
+                      aria-pressed={widgetLayout === 'grid'}
+                    >
+                      Grid
+                    </button>
+                  </div>
                   <input className="ds-input" readOnly value={widgetUrl} onFocus={(e) => e.target.select()} aria-label="Website widget URL" />
                   <div className="ds-tool-actions">
                     <a className="ds-btn ds-btn-primary ds-btn-sm" href={widgetUrl} target="_blank" rel="noreferrer">
@@ -1287,6 +1344,46 @@ export default function Dashboard() {
                     </a>
                   </div>
                   <p className="ds-tool-note"><IconInfo /> Nothing appears on your site until you approve it.</p>
+                </section>
+
+                <section className="ds-card ds-tool ds-rise" style={{ animationDelay: '.3s' }}>
+                  <p className="ds-tool-head">Workspace name</p>
+                  <p className="ds-tool-sub">Shown on your review page and widget. Renaming keeps your links and embeds the same.</p>
+                  {editingName ? (
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
+                      <input
+                        className="ds-input"
+                        autoFocus
+                        value={nameDraft}
+                        maxLength={60}
+                        onChange={(e) => setNameDraft(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') saveBusinessName()
+                          if (e.key === 'Escape') setEditingName(false)
+                        }}
+                        aria-label="Workspace name"
+                      />
+                      <button
+                        type="button"
+                        className="ds-btn ds-btn-primary ds-btn-sm"
+                        onClick={saveBusinessName}
+                        disabled={savingName || !nameDraft.trim()}
+                      >
+                        {savingName ? 'Saving' : 'Save'}
+                      </button>
+                    </div>
+                  ) : (
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
+                      <input className="ds-input" readOnly value={business?.business_name || ''} aria-label="Workspace name" />
+                      <button
+                        type="button"
+                        className="ds-btn ds-btn-ghost ds-btn-sm"
+                        onClick={() => { setNameDraft(business?.business_name || ''); setEditingName(true) }}
+                      >
+                        Rename
+                      </button>
+                    </div>
+                  )}
                 </section>
 
                 {showTrial && (
