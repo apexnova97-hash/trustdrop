@@ -95,10 +95,10 @@ const SHOWCASE = [
 ]
 
 const STATS = [
-  { end: 500, suffix: '+', decimals: 0, label: 'businesses on TrustDrop' },
-  { end: 10, suffix: 'k+', decimals: 0, label: 'reviews collected' },
-  { end: 4.9, suffix: '', decimals: 1, star: true, label: 'average star rating' },
+  { end: 1, suffix: '', decimals: 0, label: 'link to collect a review' },
   { end: 30, suffix: 's', decimals: 0, label: 'to leave a review' },
+  { end: 0, suffix: '', decimals: 0, label: 'accounts your customers need' },
+  { end: 2, suffix: '', decimals: 0, label: 'widget layouts to pick from' },
 ]
 
 const STORIES = [
@@ -1001,7 +1001,7 @@ function Showcase() {
               <div className="mini-widget">
                 <Stars size={13} />
                 <p>&ldquo;Fast, friendly, and flawless.&rdquo;</p>
-                <span>Sarah K. · Verified review</span>
+                <span>Sarah K. &middot; Customer review</span>
               </div>
               <div className="mock-note">
                 <span className="live-dot" /> Updates automatically — forever
@@ -1093,7 +1093,7 @@ function Stories() {
                   <p>{s.quote}</p>
                   <div className="story-stars">
                     <Stars size={15} />
-                    <span>Verified review</span>
+                    <span>Sample story</span>
                   </div>
                 </div>
               </article>
@@ -3718,10 +3718,10 @@ export default function LandingPage() {
 
           <div className="hero-inner">
             <span className="hero-badge">
-              <Stars size={12} />
-              <span>Trusted by 500+ businesses</span>
+              <Icon name="checkCircle" size={12} />
+              <span>Built for small shops</span>
               <span className="badge-divider" />
-              <span className="badge-soft">4.9 average rating</span>
+              <span className="badge-soft">Live in about ten minutes</span>
               <span className="badge-pill">
                 <Icon name="sparkle" size={11} /> Free 14-day trial
               </span>
@@ -3771,13 +3771,13 @@ export default function LandingPage() {
                 ))}
               </span>
               <span className="crowd-count">
-                <b>2,480</b> reviews collected this week
+                <b>30 seconds</b> per review, start to finish
               </span>
               <span className="signal">
-                <i /> &ldquo;Fast and flawless&rdquo;
+                <i /> No account needed
               </span>
               <span className="signal s2">
-                <Stars size={10} /> 5 stars, 30 seconds
+                <Stars size={10} /> Star ratings included
               </span>
               <span className="signal s3">
                 <Icon name="checkCircle" size={11} /> Approved by you
@@ -3888,15 +3888,15 @@ export default function LandingPage() {
       <section className="section" id="customers">
         <div className="wrap">
           <div className="sec-head center reveal">
-            <span className="eyebrow">Loved by businesses</span>
+            <span className="eyebrow">How it works for a shop</span>
             <h2 className="h2">
               A wall of love that works
               <br />
               while you sleep.
             </h2>
             <p className="sub">
-              Real reviews from the businesses that swapped chasing feedback for a link that does the asking for
-              them.
+              A worked example with sample shops: one link out, a short note back, and only what you approve ever
+              goes public.
             </p>
           </div>
           <Stories />
